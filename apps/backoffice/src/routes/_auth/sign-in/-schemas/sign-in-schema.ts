@@ -1,7 +1,6 @@
 import { z } from "zod";
+import { PASSWORD_MAX_LENGTH } from "@/routes/_auth/-constants/field-limits";
 import { emailSchema } from "@/routes/_auth/-schemas/email-schema";
-
-const PASSWORD_MAX_LENGTH = 256;
 
 export const signInSchema = z.object({
   email: emailSchema,

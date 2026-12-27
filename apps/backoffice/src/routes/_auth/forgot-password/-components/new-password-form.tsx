@@ -1,4 +1,4 @@
-import { useResetPassword } from "@madela/api/auth/use-reset-password";
+import { useResetPassword } from "@madela/api/auth/hooks/use-reset-password";
 import { useSchemaForm } from "@madela/shared/hooks/use-schema-form";
 import { FormAlert } from "@madela/ui/components/form-alert/form-alert";
 import { PasswordField } from "@madela/ui/components/password-field/password-field";

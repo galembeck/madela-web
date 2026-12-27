@@ -4,36 +4,21 @@ import { useCallback, useState } from "react";
 import { CodeForm } from "@/routes/_auth/forgot-password/-components/code-form";
 import { NewPasswordForm } from "@/routes/_auth/forgot-password/-components/new-password-form";
 import { RequestCodeForm } from "@/routes/_auth/forgot-password/-components/request-code-form";
+import {
+  STEP_HEADINGS,
+  type Step,
+} from "@/routes/_auth/forgot-password/-constants/step-headings";
 
 export const Route = createFileRoute("/_auth/forgot-password/")({
   component: ForgotPasswordPage,
 });
-
-type Step = "code" | "done" | "password" | "request";
-
-const headings: Record<Step, { description: string; title: string }> = {
-  code: {
-    description:
-      "Se houver uma conta com este e-mail, o código chega em instantes.",
-    title: "Digite o código",
-  },
-  done: { description: "Entre com a senha nova.", title: "Senha trocada" },
-  password: {
-    description: "Você vai usar esta senha para entrar no backoffice.",
-    title: "Criar senha nova",
-  },
-  request: {
-    description: "Enviamos um código para você criar uma senha nova.",
-    title: "Recuperar senha",
-  },
-};
 
 function ForgotPasswordPage() {
   const [step, setStep] = useState<Step>("request");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [isCodeRejected, setIsCodeRejected] = useState(false);
-  const { description, title } = headings[step];
+  const { description, title } = STEP_HEADINGS[step];
 
   const handleSent = useCallback((sentTo: string) => {
     setEmail(sentTo);

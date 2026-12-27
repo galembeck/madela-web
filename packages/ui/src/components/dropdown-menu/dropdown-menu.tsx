@@ -36,12 +36,12 @@ export function DropdownMenuContent({
   );
 }
 
-const MenuHeading = DropdownMenuPrimitive.Label;
-
 export function DropdownMenuLabel({
   className,
   ...props
 }: ComponentProps<typeof DropdownMenuPrimitive.Label>) {
+  const { Label: MenuHeading } = DropdownMenuPrimitive;
+
   return (
     <MenuHeading
       className={cn(

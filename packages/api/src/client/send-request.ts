@@ -1,9 +1,10 @@
 import { getApiConfig } from "@madela/api/client/api-config";
 import { ApiError } from "@madela/api/client/api-error";
+import { checkConnection } from "@madela/api/connection/check-connection";
+import { useConnectionStore } from "@madela/api/connection/connection-store";
+import { REQUEST_TIMEOUT_MS } from "@madela/api/constants/request";
+import { HTTP_STATUS } from "@madela/shared/constants/http-status";
 import type { z } from "zod";
-
-const REQUEST_TIMEOUT_MS = 15_000;
-const NO_CONTENT = 204;
 
 export interface RequestOptions<TSchema extends z.ZodType> {
   body?: unknown;
@@ -15,6 +16,30 @@ export interface RequestOptions<TSchema extends z.ZodType> {
 
 type SendRequestOptions<TSchema extends z.ZodType> = RequestOptions<TSchema> & {
   accessToken?: string;
+};
+
+const sendAndWatchConnection = async (
+  url: URL,
+  init: RequestInit,
+  callerSignal?: AbortSignal
+) => {
+  try {
+    const response = await fetch(url, init);
+
+    if (response.status >= HTTP_STATUS.INTERNAL_SERVER_ERROR) {
+      checkConnection();
+    } else {
+      useConnectionStore.getState().setIsOffline(false);
+    }
+
+    return response;
+  } catch (error) {
+    if (!callerSignal?.aborted) {
+      checkConnection();
+    }
+
+    throw error;
+  }
 };
 
 /** Sends a request as is. Screens' requests use `apiRequest`, which adds the session. */
@@ -39,18 +64,24 @@ export async function sendRequest<TSchema extends z.ZodType>(
   }
 
   const timeout = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
-  const response = await fetch(new URL(path, getApiConfig().baseUrl), {
-    body: body === undefined ? undefined : JSON.stringify(body),
-    headers,
-    method,
-    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
-  });
+  const response = await sendAndWatchConnection(
+    new URL(path, getApiConfig().baseUrl),
+    {
+      body: body === undefined ? undefined : JSON.stringify(body),
+      headers,
+      method,
+      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+    },
+    signal
+  );
 
   if (!response.ok) {
     throw new ApiError(response.status);
   }
 
   return schema.parse(
-    response.status === NO_CONTENT ? undefined : await response.json()
+    response.status === HTTP_STATUS.NO_CONTENT
+      ? undefined
+      : await response.json()
   );
 }

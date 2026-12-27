@@ -1,6 +1,9 @@
-import { refreshTokens, revokeSession } from "@madela/api/auth/auth-requests";
-import { isAccessTokenValid } from "@madela/api/auth/session-renewal";
-import { useSessionStore } from "@madela/api/auth/session-store";
+import {
+  refreshTokens,
+  revokeSession,
+} from "@madela/api/auth/requests/auth-requests";
+import { isAccessTokenValid } from "@madela/api/auth/session/session-renewal";
+import { useSessionStore } from "@madela/api/auth/session/session-store";
 import { useMutation } from "@tanstack/react-query";
 import { useCallback } from "react";
 

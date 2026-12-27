@@ -1,3 +1,4 @@
+import { CODE_SEPARATORS_PATTERN } from "@madela/shared/constants/patterns";
 import {
   InputOTP,
   InputOTPGroup,
@@ -7,9 +8,8 @@ import { cn } from "@madela/ui/lib/utils";
 import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
 import { useId } from "react";
 
-const SEPARATORS = /[-\s]/gu;
-
-const removeSeparators = (pasted: string) => pasted.replace(SEPARATORS, "");
+const removeSeparators = (pasted: string) =>
+  pasted.replace(CODE_SEPARATORS_PATTERN, "");
 
 export interface OtpFieldProps {
   autoFocus?: boolean;

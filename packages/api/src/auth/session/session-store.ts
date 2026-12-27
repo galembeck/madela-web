@@ -1,4 +1,8 @@
-import { type Session, sessionSchema } from "@madela/api/auth/auth-schemas";
+import { SIGNED_OUT } from "@madela/api/auth/constants/session";
+import {
+  type Session,
+  sessionSchema,
+} from "@madela/api/auth/schemas/auth-schemas";
 import { z } from "zod";
 import { create } from "zustand";
 import { type PersistStorage, persist } from "zustand/middleware";
@@ -14,8 +18,6 @@ interface SessionStore extends SavedSession {
   endSession: () => void;
   startSession: (session: Session, remember: boolean) => void;
 }
-
-const signedOut: SavedSession = { remember: false, session: null };
 
 const removeSavedSession = (name: string) => {
   localStorage.removeItem(name);
@@ -41,8 +43,8 @@ const sessionPersistStorage: PersistStorage<SavedSession> = {
 export const useSessionStore = create<SessionStore>()(
   persist(
     (set) => ({
-      ...signedOut,
-      endSession: () => set(signedOut),
+      ...SIGNED_OUT,
+      endSession: () => set(SIGNED_OUT),
       startSession: (session, remember) => set({ remember, session }),
     }),
     {

@@ -6,5 +6,5 @@ export const Route = createFileRoute("/_workshop/workshop/")({
 });
 
 function WorkshopPage() {
-  return <PagePlaceholder title="Oficina" />;
+  return <PagePlaceholder hasSidebar={false} title="Oficina" />;
 }

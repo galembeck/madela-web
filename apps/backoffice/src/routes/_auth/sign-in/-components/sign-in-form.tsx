@@ -1,5 +1,6 @@
-import { useSignIn } from "@madela/api/auth/use-sign-in";
+import { useSignIn } from "@madela/api/auth/hooks/use-sign-in";
 import { ApiError } from "@madela/api/client/api-error";
+import { HTTP_STATUS } from "@madela/shared/constants/http-status";
 import { useSchemaForm } from "@madela/shared/hooks/use-schema-form";
 import { CheckboxField } from "@madela/ui/components/checkbox-field/checkbox-field";
 import { FormAlert } from "@madela/ui/components/form-alert/form-alert";
@@ -12,7 +13,7 @@ import { getAuthErrorMessage } from "@/routes/_auth/-utils/get-auth-error-messag
 import { signInSchema } from "@/routes/_auth/sign-in/-schemas/sign-in-schema";
 
 const getErrorMessage = (error: Error) => {
-  if (error instanceof ApiError && error.status === 401) {
+  if (error instanceof ApiError && error.status === HTTP_STATUS.UNAUTHORIZED) {
     return "E-mail ou senha incorretos.";
   }
 

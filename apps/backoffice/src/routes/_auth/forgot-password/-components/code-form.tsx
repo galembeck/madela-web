@@ -1,19 +1,15 @@
-import { useVerifyPasswordCode } from "@madela/api/auth/use-verify-password-code";
+import { useVerifyPasswordCode } from "@madela/api/auth/hooks/use-verify-password-code";
 import { useSchemaForm } from "@madela/shared/hooks/use-schema-form";
 import { Button } from "@madela/ui/components/button/button";
 import { FormAlert } from "@madela/ui/components/form-alert/form-alert";
 import { OtpField } from "@madela/ui/components/otp-field/otp-field";
 import { SubmitButton } from "@madela/ui/components/submit-button/submit-button";
 import { type FormEvent, useCallback } from "react";
+import { CODE_LENGTH } from "@/routes/_auth/-constants/field-limits";
 import { getAuthErrorMessage } from "@/routes/_auth/-utils/get-auth-error-message";
-import {
-  CODE_LENGTH,
-  codeSchema,
-} from "@/routes/_auth/forgot-password/-schemas/code-schema";
+import { REJECTED_CODE_MESSAGE } from "@/routes/_auth/forgot-password/-constants/messages";
+import { codeSchema } from "@/routes/_auth/forgot-password/-schemas/code-schema";
 import { isInvalidCodeError } from "@/routes/_auth/forgot-password/-utils/is-invalid-code-error";
-
-const REJECTED_CODE_MESSAGE =
-  "Código incorreto ou vencido. Confira ou peça outro.";
 
 const getErrorMessage = (error: Error) =>
   isInvalidCodeError(error)

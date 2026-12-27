@@ -1,15 +1,14 @@
 import {
   getValidSession,
   renewSession,
-} from "@madela/api/auth/session-renewal";
+} from "@madela/api/auth/session/session-renewal";
 import { ApiError } from "@madela/api/client/api-error";
 import {
   type RequestOptions,
   sendRequest,
 } from "@madela/api/client/send-request";
+import { HTTP_STATUS } from "@madela/shared/constants/http-status";
 import type { z } from "zod";
-
-const UNAUTHORIZED = 401;
 
 /** Sends a request as the signed-in user, renewing the session when needed. */
 export async function apiRequest<TSchema extends z.ZodType>(
@@ -21,7 +20,9 @@ export async function apiRequest<TSchema extends z.ZodType>(
   try {
     return await sendRequest(path, { ...options, accessToken });
   } catch (error) {
-    if (!(error instanceof ApiError && error.status === UNAUTHORIZED)) {
+    if (
+      !(error instanceof ApiError && error.status === HTTP_STATUS.UNAUTHORIZED)
+    ) {
       throw error;
     }
   }

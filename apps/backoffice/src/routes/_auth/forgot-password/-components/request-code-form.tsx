@@ -1,4 +1,4 @@
-import { useRequestPasswordCode } from "@madela/api/auth/use-request-password-code";
+import { useRequestPasswordCode } from "@madela/api/auth/hooks/use-request-password-code";
 import { useSchemaForm } from "@madela/shared/hooks/use-schema-form";
 import { FormAlert } from "@madela/ui/components/form-alert/form-alert";
 import { SubmitButton } from "@madela/ui/components/submit-button/submit-button";

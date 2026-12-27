@@ -1,6 +1,5 @@
 import { z } from "zod";
-
-const EMAIL_MAX_LENGTH = 254;
+import { EMAIL_MAX_LENGTH } from "@/routes/_auth/-constants/field-limits";
 
 export const emailSchema = z
   .string()

@@ -1,4 +1,4 @@
-import { verifyPasswordCode } from "@madela/api/auth/auth-requests";
+import { verifyPasswordCode } from "@madela/api/auth/requests/auth-requests";
 import { useMutation } from "@tanstack/react-query";
 
 export function useVerifyPasswordCode() {

@@ -1,17 +1,13 @@
+import { FORM_ALERT_TONE_STYLES } from "@madela/ui/constants/form-alert-styles";
 import { cn } from "@madela/ui/lib/utils";
 import { CircleAlertIcon, CircleCheckIcon } from "lucide-react";
 import type { ReactNode } from "react";
-
-const toneStyles = {
-  error: "border-destructive/30 bg-destructive/5 text-destructive",
-  success: "border-success/30 bg-success/5 text-success",
-} as const;
 
 export interface FormAlertProps {
   action?: ReactNode;
   children: ReactNode;
   className?: string;
-  tone?: keyof typeof toneStyles;
+  tone?: keyof typeof FORM_ALERT_TONE_STYLES;
 }
 
 export function FormAlert({
@@ -26,7 +22,7 @@ export function FormAlert({
     <div
       className={cn(
         "flex items-start gap-3 rounded-xl border px-4 py-3 text-sm/5",
-        toneStyles[tone],
+        FORM_ALERT_TONE_STYLES[tone],
         className
       )}
       role={tone === "error" ? "alert" : "status"}

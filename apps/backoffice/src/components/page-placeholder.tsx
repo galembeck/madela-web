@@ -1,15 +1,9 @@
-export interface PagePlaceholderProps {
-  title: string;
-}
+import { PageHeader, type PageHeaderProps } from "@/components/page-header";
 
-export function PagePlaceholder({ title }: PagePlaceholderProps) {
+export type PagePlaceholderProps = Omit<PageHeaderProps, "description">;
+
+export function PagePlaceholder(props: PagePlaceholderProps) {
   return (
-    <div className="flex flex-col gap-2.5">
-      <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
-
-      <p className="text-muted-foreground text-[15px]">
-        Esta tela ainda não foi construída.
-      </p>
-    </div>
+    <PageHeader description="Esta tela ainda não foi construída." {...props} />
   );
 }

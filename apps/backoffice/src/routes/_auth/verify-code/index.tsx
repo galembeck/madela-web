@@ -6,5 +6,5 @@ export const Route = createFileRoute("/_auth/verify-code/")({
 });
 
 function VerifyCodePage() {
-  return <PagePlaceholder title="Digite o código" />;
+  return <PagePlaceholder hasSidebar={false} title="Digite o código" />;
 }

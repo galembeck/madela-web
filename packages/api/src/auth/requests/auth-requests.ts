@@ -3,11 +3,9 @@ import {
   type PasswordReset,
   type Session,
   sessionSchema,
-} from "@madela/api/auth/auth-schemas";
+} from "@madela/api/auth/schemas/auth-schemas";
+import { noContentSchema } from "@madela/api/client/no-content-schema";
 import { sendRequest } from "@madela/api/client/send-request";
-import { z } from "zod";
-
-const noContentSchema = z.undefined();
 
 export function signIn({ email, password }: Credentials) {
   return sendRequest("/auth/login", {

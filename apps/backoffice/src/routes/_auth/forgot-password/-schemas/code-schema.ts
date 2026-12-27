@@ -1,6 +1,5 @@
 import { z } from "zod";
-
-export const CODE_LENGTH = 6;
+import { CODE_LENGTH } from "@/routes/_auth/-constants/field-limits";
 
 export const codeSchema = z.object({
   code: z

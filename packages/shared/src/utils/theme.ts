@@ -1,11 +1,10 @@
+import { MEDIA_QUERIES } from "@madela/shared/constants/media-queries";
 import {
   DARK_THEME_CLASS,
   THEME_STORAGE_KEY,
   THEMES,
   type Theme,
 } from "@madela/shared/constants/theme";
-
-const DARK_COLOR_SCHEME_QUERY = "(prefers-color-scheme: dark)";
 
 const isTheme = (value: string | null): value is Theme =>
   THEMES.some((theme) => theme === value);
@@ -29,7 +28,9 @@ export function getStoredTheme(): Theme | null {
 }
 
 export function getSystemTheme(): Theme {
-  return window.matchMedia(DARK_COLOR_SCHEME_QUERY).matches ? "dark" : "light";
+  return window.matchMedia(MEDIA_QUERIES.darkColorScheme).matches
+    ? "dark"
+    : "light";
 }
 
 export function getPreferredTheme(): Theme {
@@ -37,7 +38,7 @@ export function getPreferredTheme(): Theme {
 }
 
 export function subscribeToSystemTheme(onChange: (theme: Theme) => void) {
-  const mediaQueryList = window.matchMedia(DARK_COLOR_SCHEME_QUERY);
+  const mediaQueryList = window.matchMedia(MEDIA_QUERIES.darkColorScheme);
   const handleChange = () => onChange(getSystemTheme());
   mediaQueryList.addEventListener("change", handleChange);
   return () => mediaQueryList.removeEventListener("change", handleChange);

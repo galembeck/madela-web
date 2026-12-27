@@ -23,7 +23,7 @@ The API's CORS settings allow `http://localhost:3000`, so keep the two in sync i
 | `apps/backoffice` | Backoffice app (Vite + React) |
 | `packages/api` | API connection: requests, session and TanStack Query hooks |
 | `packages/ui` | Shared UI components |
-| `packages/shared` | Theme and form hooks and helpers |
+| `packages/shared` | Backend enums, plus theme and form hooks and helpers |
 | `config/tailwind-config` | Tailwind CSS theme |
 | `config/typescript-config` | Base TypeScript configs |
 
@@ -34,6 +34,8 @@ The API's CORS settings allow `http://localhost:3000`, so keep the two in sync i
 | `routes` | One folder per screen |
 | `assets` | All files used by the screens: `icons`, `images/products`, `images/textures`, `logos` |
 | `components` | Components used by several route groups |
+| `constants` | Fixed values used across the app, such as the menu links |
+| `stores` | Zustand stores |
 | `context` | Types for the data the router gives every route |
 | `lib` | Route guards and environment |
 
@@ -61,6 +63,10 @@ routes/_auth/
     -schemas/
 ```
 
+The menu is in `src/components/sidebar`. `desktop-sidebar` and `mobile-header` both show `app-sidebar`. Add new links in `src/constants/navigation.ts`; `src/stores/sidebar-store.ts` (Zustand) remembers in the browser whether the menu is collapsed.
+
+Do not declare constants at the top of components, hooks, schemas or helpers. Use the value where it is needed or, when it needs a name, put it in a file about its subject in a `constants` folder (`-constants` inside `routes`), such as `field-limits.ts` or `http-status.ts`.
+
 Move something up only when a second place needs it: screen, then group, then `src`, then `packages`.
 
 TanStack Router generates `src/routeTree.gen.ts` while `pnpm dev` or `pnpm build` runs: commit it, but do not edit it.
@@ -71,9 +77,22 @@ TanStack Router generates `src/routeTree.gen.ts` while `pnpm dev` or `pnpm build
 | --- | --- |
 | `client` | `configureApi`, `apiRequest` (adds and renews the session), `sendRequest` and `ApiError` |
 | `query` | The TanStack Query client and its defaults |
+| `connection` | Whether the API is available. While it is down, the app shows a toast, keeps the session and waits on `/sign-in` |
 | `auth` | Sign in, sign out and password recovery, plus the session store (Zustand) and its renewal |
 
-Give each API area its own folder, like `auth`: Zod schemas, requests, then query or mutation hooks. Data from the API stays in TanStack Query; Zustand only holds state that belongs to the browser, such as the session. Screens import the hooks and never call `fetch`.
+Give each API area its own folder, organized like `auth`:
+
+```text
+auth/
+  hooks/      TanStack Query hooks, one per file: use-sign-in.ts
+  requests/   functions that call the API
+  schemas/    Zod schemas and their types
+  session/    the session store and its renewal (only in auth)
+```
+
+Each backend enum has a file in `packages/shared/src/enums`, with its values and their names in Portuguese. When an enum changes in the backend, change it there too.
+
+Data from the API stays in TanStack Query; Zustand only holds state that belongs to the browser, such as the session. Screens import the hooks and never call `fetch`.
 
 ### Environment
 
