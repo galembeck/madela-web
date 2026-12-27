@@ -1,0 +1,12 @@
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <title>Mádela</title>
+  <rect fill="#94552f" height="32" rx="4" width="32" />
+  <path
+    d="M7 24V8l9 10.5L25 8v16"
+    fill="none"
+    stroke="#fff"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="3"
+  />
+</svg>

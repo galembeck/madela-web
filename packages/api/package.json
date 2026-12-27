@@ -1,0 +1,28 @@
+{
+  "name": "@madela/api",
+  "version": "0.0.0",
+  "private": true,
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "4.6.7",
+    "zustand": "5.1.1"
+  },
+  "devDependencies": {
+    "@madela/typescript-config": "workspace:*",
+    "@tanstack/react-query": "5.108.10",
+    "@types/react": "19.3.0",
+    "react": "19.3.1",
+    "typescript": "7.0.2"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.108.10",
+    "react": "^19.3.1"
+  }
+}

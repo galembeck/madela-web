@@ -1,0 +1,21 @@
+{
+  "name": "madela-frontend",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "check-types": "turbo run check-types",
+    "dev": "turbo run dev",
+    "format": "ultracite fix",
+    "lint": "ultracite check",
+    "preview": "turbo run preview"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.4",
+    "turbo": "^2.11.10",
+    "ultracite": "8.1.1"
+  },
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

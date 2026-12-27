@@ -1,0 +1,37 @@
+{
+  "name": "backoffice",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "check-types": "tsc --noEmit",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/montserrat": "5.3.1",
+    "@madela/api": "workspace:*",
+    "@madela/shared": "workspace:*",
+    "@madela/ui": "workspace:*",
+    "@tanstack/react-query": "5.108.10",
+    "@tanstack/react-router": "1.172.1",
+    "@tanstack/react-table": "9.3.8",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@madela/tailwind-config": "workspace:*",
+    "@madela/typescript-config": "workspace:*",
+    "@tailwindcss/vite": "4.3.4",
+    "@tanstack/react-query-devtools": "5.108.10",
+    "@tanstack/react-router-devtools": "1.167.7",
+    "@tanstack/router-plugin": "1.170.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.6"
+  }
+}

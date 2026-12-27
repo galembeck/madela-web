@@ -1,0 +1,90 @@
+# Mádela frontend
+
+Turborepo monorepo for the Mádela frontend apps. They use the .NET API in `../server`.
+
+## Requirements
+
+- Node.js 24+
+- pnpm 12.16+
+
+## Getting started
+
+```sh
+pnpm install
+pnpm dev   # http://localhost:3000
+```
+
+The API's CORS settings allow `http://localhost:3000`, so keep the two in sync if you change the port.
+
+## Structure
+
+| Folder | Contents |
+| --- | --- |
+| `apps/backoffice` | Backoffice app (Vite + React) |
+| `packages/api` | API connection: requests, session and TanStack Query hooks |
+| `packages/ui` | Shared UI components |
+| `packages/shared` | Theme and form hooks and helpers |
+| `config/tailwind-config` | Tailwind CSS theme |
+| `config/typescript-config` | Base TypeScript configs |
+
+## Backoffice structure
+
+| Folder in `apps/backoffice/src` | Contents |
+| --- | --- |
+| `routes` | One folder per screen |
+| `assets` | All files used by the screens: `icons`, `images/products`, `images/textures`, `logos` |
+| `components` | Components used by several route groups |
+| `context` | Types for the data the router gives every route |
+| `lib` | Route guards and environment |
+
+### Routes
+
+Every screen is a folder with an `index.tsx`. The `_` folders group screens and do not appear in the address:
+
+| Group | Screens | Access |
+| --- | --- | --- |
+| `_auth` | Sign in, password recovery | Signed out |
+| `_app` | The backoffice | Signed in |
+| `_workshop` | The workshop tablet | Signed in |
+| `_error` | Page not found | Everyone |
+
+Code that only one screen uses stays in its folder, in folders starting with `-` (the router ignores them):
+
+```text
+routes/_auth/
+  route.tsx              layout and access rule of the group
+  -components/           used by several screens of the group
+  sign-in/
+    index.tsx            the page: /sign-in
+    -components/
+    -hooks/
+    -schemas/
+```
+
+Move something up only when a second place needs it: screen, then group, then `src`, then `packages`.
+
+TanStack Router generates `src/routeTree.gen.ts` while `pnpm dev` or `pnpm build` runs: commit it, but do not edit it.
+
+## API package
+
+| Folder in `packages/api/src` | Contents |
+| --- | --- |
+| `client` | `configureApi`, `apiRequest` (adds and renews the session), `sendRequest` and `ApiError` |
+| `query` | The TanStack Query client and its defaults |
+| `auth` | Sign in, sign out and password recovery, plus the session store (Zustand) and its renewal |
+
+Give each API area its own folder, like `auth`: Zod schemas, requests, then query or mutation hooks. Data from the API stays in TanStack Query; Zustand only holds state that belongs to the browser, such as the session. Screens import the hooks and never call `fetch`.
+
+### Environment
+
+`VITE_API_URL` is the API address. `.env.development` sets it for `pnpm dev`. For `pnpm build` and `pnpm preview`, set it in the environment or in `apps/backoffice/.env.production.local`; the app does not start without it.
+
+## Scripts
+
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Run the app in watch mode |
+| `pnpm build` | Build for production |
+| `pnpm preview` | Build, then serve the production build |
+| `pnpm check-types` | Type-check every package |
+| `pnpm lint` / `pnpm format` | Ultracite (Biome) check / fix |
