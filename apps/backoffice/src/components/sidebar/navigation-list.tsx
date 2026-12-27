@@ -1,3 +1,5 @@
+import { useCurrentUser } from "@madela/api/auth/hooks/use-current-user";
+import { hasPermission } from "@madela/shared/utils/has-permission";
 import { SidebarItem } from "@madela/ui/components/sidebar/sidebar-item";
 import { SidebarLabel } from "@madela/ui/components/sidebar/sidebar-label";
 import { Link } from "@tanstack/react-router";
@@ -14,10 +16,16 @@ export function NavigationList({
   label,
   onNavigate,
 }: NavigationListProps) {
+  const { data: user } = useCurrentUser();
+  const visibleItems = items.filter(
+    ({ permission }) =>
+      !permission || hasPermission(user?.permissions ?? [], permission)
+  );
+
   return (
     <nav aria-label={label}>
       <ul className="flex flex-col gap-1">
-        {items.map(({ icon: Icon, label: itemLabel, to }) => (
+        {visibleItems.map(({ icon: Icon, label: itemLabel, to }) => (
           <li key={to}>
             <SidebarItem label={itemLabel}>
               <Link

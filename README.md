@@ -67,6 +67,14 @@ The menu is in `src/components/sidebar`. `desktop-sidebar` and `mobile-header` b
 
 Do not declare constants at the top of components, hooks, schemas or helpers. Use the value where it is needed or, when it needs a name, put it in a file about its subject in a `constants` folder (`-constants` inside `routes`), such as `field-limits.ts` or `http-status.ts`.
 
+### Permissions
+
+The API decides what each person can do and sends the list in `/auth/me`. The names exist only in the backend's `Permission` enum; there is no copy here. The app only uses it to choose what to show, so never rely on it to protect data: the endpoint must have its own `[RequirePermission]`.
+
+- **Screens:** add `beforeLoad: requirePermission("ORDERS_VIEW")` to the route. `"SETTINGS_*"` accepts any permission that starts with `SETTINGS_`. A misspelled name keeps the screen closed.
+- **Menu:** give the link the same permission in `src/constants/navigation.ts`.
+- **Parts of a screen:** use `useCurrentUser` with `hasPermission`.
+
 Move something up only when a second place needs it: screen, then group, then `src`, then `packages`.
 
 TanStack Router generates `src/routeTree.gen.ts` while `pnpm dev` or `pnpm build` runs: commit it, but do not edit it.
@@ -85,6 +93,7 @@ Give each API area its own folder, organized like `auth`:
 ```text
 auth/
   hooks/      TanStack Query hooks, one per file: use-sign-in.ts
+  queries/    query options shared by hooks and routes
   requests/   functions that call the API
   schemas/    Zod schemas and their types
   session/    the session store and its renewal (only in auth)

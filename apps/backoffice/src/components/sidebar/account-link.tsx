@@ -1,5 +1,4 @@
 import { useCurrentUser } from "@madela/api/auth/hooks/use-current-user";
-import { USER_ROLE_LABELS } from "@madela/shared/enums/user-role";
 import { getInitials } from "@madela/shared/utils/get-initials";
 import { SidebarItem } from "@madela/ui/components/sidebar/sidebar-item";
 import { SidebarLabel } from "@madela/ui/components/sidebar/sidebar-label";
@@ -30,7 +29,7 @@ export function AccountLink({ onNavigate }: AccountLinkProps) {
 
           {user ? (
             <span className="text-muted-foreground truncate text-[11px]/3.5">
-              {USER_ROLE_LABELS[user.role]}
+              {user.email}
             </span>
           ) : null}
         </SidebarLabel>

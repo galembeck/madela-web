@@ -2,6 +2,7 @@ import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { DesktopSidebar } from "@/components/sidebar/desktop-sidebar";
 import { MobileHeader } from "@/components/sidebar/mobile-header";
 import { requireSession } from "@/lib/route-guards";
+import { usePermissionRefresh } from "@/lib/use-permission-refresh";
 
 export const Route = createFileRoute("/_app")({
   beforeLoad: requireSession,
@@ -9,6 +10,8 @@ export const Route = createFileRoute("/_app")({
 });
 
 function AppLayout() {
+  usePermissionRefresh();
+
   return (
     <div className="flex min-h-dvh flex-col lg:flex-row">
       <MobileHeader />

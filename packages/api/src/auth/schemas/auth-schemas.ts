@@ -1,4 +1,3 @@
-import { UserRole } from "@madela/shared/enums/user-role";
 import { z } from "zod";
 
 export const sessionSchema = z.object({
@@ -14,7 +13,7 @@ export const userSchema = z.object({
   email: z.string(),
   id: z.string(),
   name: z.string(),
-  role: z.enum(UserRole),
+  permissions: z.array(z.string()),
 });
 
 export type User = z.output<typeof userSchema>;
