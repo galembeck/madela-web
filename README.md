@@ -105,6 +105,7 @@ TanStack Router generates `src/routeTree.gen.ts` while `pnpm dev` or `pnpm build
 | `query` | The TanStack Query client and its defaults |
 | `connection` | Whether the API is available. While it is down, the app shows a toast, keeps the session and waits on `/sign-in` |
 | `auth` | Sign in, sign out and password recovery, plus the session store (Zustand) and its renewal |
+| `orders` | Open orders, one order, products to produce, and creating, changing, shipping and canceling |
 | `products` | Products and their stock. Changes to orders or products use `useStockMutation`, which loads both again |
 
 Give each API area its own folder, organized like `auth`:
