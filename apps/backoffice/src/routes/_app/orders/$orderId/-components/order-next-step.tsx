@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { HammerIcon, PlusIcon } from "lucide-react";
 import { PermissionGate } from "@/components/permission-gate";
 import { PrintLabelsButton } from "@/routes/_app/orders/-components/print-labels-button";
+import { ShipOrderButton } from "@/routes/_app/orders/$orderId/-components/ship-order-button";
 
 export interface OrderNextStepProps {
   order: Order;
@@ -16,6 +17,7 @@ export function OrderNextStep({ order }: OrderNextStepProps) {
     return (
       <PermissionGate permission="ORDERS_EDIT">
         <PrintLabelsButton orders={[order]} variant="outline" />
+        <ShipOrderButton order={order} />
       </PermissionGate>
     );
   }

@@ -7,6 +7,7 @@ import { PencilIcon } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { PermissionGate } from "@/components/permission-gate";
 import { BackToOrders } from "@/routes/_app/orders/-components/back-to-orders";
+import { CancelOrderButton } from "@/routes/_app/orders/$orderId/-components/cancel-order-button";
 import { OrderNextStep } from "@/routes/_app/orders/$orderId/-components/order-next-step";
 
 export interface OrderHeaderProps {
@@ -24,6 +25,7 @@ export function OrderHeader({ order }: OrderHeaderProps) {
           status === "OPEN" ? (
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <PermissionGate permission="ORDERS_EDIT">
+                <CancelOrderButton order={order} />
                 <Link
                   className={buttonStyles({ variant: "outline" })}
                   params={{ orderId: id }}
