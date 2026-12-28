@@ -1,6 +1,7 @@
 import type { Order } from "@madela/api/orders/schemas/order-schemas";
-import { Button } from "@madela/ui/components/button/button";
-import { RefreshCwIcon } from "lucide-react";
+import { Button, buttonStyles } from "@madela/ui/components/button/button";
+import { Link } from "@tanstack/react-router";
+import { PlusIcon, RefreshCwIcon } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { PermissionGate } from "@/components/permission-gate";
 import { PrintLabelsButton } from "@/routes/_app/orders/-components/print-labels-button";
@@ -21,6 +22,10 @@ export function OrdersHeader({ orders }: OrdersHeaderProps) {
               Sincronizar agora
             </Button>
             <PrintLabelsButton orders={orders} variant="outline" />
+            <Link className={buttonStyles()} search={true} to="/orders/new">
+              <PlusIcon aria-hidden="true" className="size-4.5" />
+              Novo pedido
+            </Link>
           </div>
         </PermissionGate>
       }
