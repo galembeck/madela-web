@@ -83,6 +83,8 @@ Every table uses `DataTable`, from `packages/ui/src/components/data-table`. Give
 
 Declare the columns in the screen's `-constants` folder, as in `batch-columns.tsx`. On phones each row becomes a card, with the first column as its heading. Search, filters and pages run in the browser, over all the `data` received.
 
+Keep the grid's search, filters and page in the URL, so people find it as they left it. `orders` is the example: `ordersSearchSchema` reads the URL, `use-orders-view.ts` connects it to the grid, and links to a record use `search={true}` to carry it along for the way back.
+
 ### Permissions
 
 The API decides what each person can do and sends the list in `/auth/me`. The names exist only in the backend's `Permission` enum; there is no copy here. The app only uses it to choose what to show, so never rely on it to protect data: the endpoint must have its own `[RequirePermission]`.
