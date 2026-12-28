@@ -1,9 +1,3 @@
-export interface OpenOrders {
-  awaitingProduction: number;
-  readyToShip: number;
-  shortage: { pieces: number; product: string } | null;
-}
-
 export interface MonthlyResultData {
   expenses: number;
   orders: number;

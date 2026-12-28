@@ -1,14 +1,20 @@
+import { openOrdersQuery } from "@madela/api/orders/queries/open-orders-query";
+import { productDemandsQuery } from "@madela/api/orders/queries/product-demands-query";
 import { buttonStyles } from "@madela/ui/components/button/button";
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowRightIcon } from "lucide-react";
-import type { OpenOrders } from "@/routes/_app/(dashboard)/-types/dashboard";
+import { getOrdersSummary } from "@/utils/get-orders-summary";
 
-export interface OpenOrdersBannerProps {
-  orders: OpenOrders;
-}
+export function OpenOrdersBanner() {
+  const { data: orders, isError } = useQuery(openOrdersQuery);
+  const { data: demands = [] } = useQuery(productDemandsQuery);
+  const shortage = demands.find(({ batchPieces }) => batchPieces === null);
+  const fallback = isError
+    ? "Não foi possível carregar os pedidos"
+    : "Carregando pedidos...";
 
-export function OpenOrdersBanner({ orders }: OpenOrdersBannerProps) {
-  const { awaitingProduction, readyToShip, shortage } = orders;
+  const summary = orders ? getOrdersSummary(orders) : fallback;
 
   return (
     <section
@@ -16,15 +22,12 @@ export function OpenOrdersBanner({ orders }: OpenOrdersBannerProps) {
       className="bg-accent flex flex-col gap-4 px-6 py-4.5 sm:flex-row sm:items-center sm:justify-between"
     >
       <div className="flex flex-col gap-1.25">
-        <p className="text-base/5 font-semibold">
-          {readyToShip} pedidos prontos para enviar, {awaitingProduction}{" "}
-          esperam produção
-        </p>
+        <p className="text-base/5 font-semibold">{summary}</p>
 
         {shortage ? (
           <p className="text-destructive text-[13px]/4 font-semibold">
-            Faltam {shortage.pieces} {shortage.product} e nenhum lote foi
-            criado.
+            {shortage.missing === 1 ? "Falta" : "Faltam"} {shortage.missing}{" "}
+            {shortage.productName} e nenhum lote foi criado.
           </p>
         ) : null}
       </div>

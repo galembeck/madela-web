@@ -16,7 +16,6 @@ import {
   LOSS_HIGHLIGHT,
   LOSS_HISTORY,
   MONTHLY_RESULT,
-  OPEN_ORDERS,
   PRODUCTION_BATCHES,
   SPENDING_CATEGORIES,
   WOOD_STOCK,
@@ -32,7 +31,7 @@ function DashboardPage() {
       <DashboardHeader month={CURRENT_MONTH} />
 
       <PermissionGate permission="ORDERS_VIEW">
-        <OpenOrdersBanner orders={OPEN_ORDERS} />
+        <OpenOrdersBanner />
       </PermissionGate>
 
       <PermissionGate permission="FINANCE_VIEW">

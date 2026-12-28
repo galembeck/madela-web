@@ -11,19 +11,12 @@ import type {
   LossHighlight,
   LossHistory,
   MonthlyResultData,
-  OpenOrders,
   ProductionBatch,
   SpendingCategory,
   WoodStockData,
 } from "@/routes/_app/(dashboard)/-types/dashboard";
 
 export const CURRENT_MONTH = "2026-12";
-
-export const OPEN_ORDERS: OpenOrders = {
-  awaitingProduction: 5,
-  readyToShip: 9,
-  shortage: { pieces: 8, product: "Ozzy Duplo GG" },
-};
 
 export const MONTHLY_RESULT: MonthlyResultData = {
   expenses: 7385,
