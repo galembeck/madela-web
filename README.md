@@ -73,7 +73,7 @@ The API decides what each person can do and sends the list in `/auth/me`. The na
 
 - **Screens:** add `beforeLoad: requirePermission("ORDERS_VIEW")` to the route. `"SETTINGS_*"` accepts any permission that starts with `SETTINGS_`. A misspelled name keeps the screen closed.
 - **Menu:** give the link the same permission in `src/constants/navigation.ts`.
-- **Parts of a screen:** use `useCurrentUser` with `hasPermission`.
+- **Parts of a screen:** wrap them in `<PermissionGate permission="FINANCE_VIEW">`, from `src/components`.
 
 Move something up only when a second place needs it: screen, then group, then `src`, then `packages`.
 
