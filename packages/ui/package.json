@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@madela/shared": "workspace:*",
+    "@tanstack/react-table": "9.3.8",
     "clsx": "2.1.1",
     "input-otp": "1.5.0",
     "lucide-react": "1.67.0",

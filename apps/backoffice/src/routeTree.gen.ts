@@ -29,6 +29,7 @@ import { Route as AuthSignInIndexRouteImport } from './routes/_auth/sign-in/inde
 import { Route as AuthVerifyCodeIndexRouteImport } from './routes/_auth/verify-code/index'
 import { Route as ErrorNotFoundIndexRouteImport } from './routes/_error/not-found/index'
 import { Route as WorkshopWorkshopIndexRouteImport } from './routes/_workshop/workshop/index'
+import { Route as AppOrdersOrderCodeIndexRouteImport } from './routes/_app/orders/$orderCode/index'
 import { Route as AppProductionBatchIdIndexRouteImport } from './routes/_app/production/$batchId/index'
 import { Route as AppProductionNewCutIndexRouteImport } from './routes/_app/production/new-cut/index'
 import { Route as AppProductsProductIdIndexRouteImport } from './routes/_app/products/$productId/index'
@@ -130,6 +131,11 @@ const WorkshopWorkshopIndexRoute = WorkshopWorkshopIndexRouteImport.update({
   path: '/workshop/',
   getParentRoute: () => WorkshopRouteRoute,
 } as any)
+const AppOrdersOrderCodeIndexRoute = AppOrdersOrderCodeIndexRouteImport.update({
+  id: '/orders/$orderCode/',
+  path: '/orders/$orderCode/',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const AppProductionBatchIdIndexRoute =
   AppProductionBatchIdIndexRouteImport.update({
     id: '/production/$batchId/',
@@ -167,6 +173,7 @@ export interface FileRoutesByFullPath {
   '/verify-code/': typeof AuthVerifyCodeIndexRoute
   '/not-found/': typeof ErrorNotFoundIndexRoute
   '/workshop/': typeof WorkshopWorkshopIndexRoute
+  '/orders/$orderCode/': typeof AppOrdersOrderCodeIndexRoute
   '/production/$batchId/': typeof AppProductionBatchIdIndexRoute
   '/production/new-cut/': typeof AppProductionNewCutIndexRoute
   '/products/$productId/': typeof AppProductsProductIdIndexRoute
@@ -189,6 +196,7 @@ export interface FileRoutesByTo {
   '/verify-code': typeof AuthVerifyCodeIndexRoute
   '/not-found': typeof ErrorNotFoundIndexRoute
   '/workshop': typeof WorkshopWorkshopIndexRoute
+  '/orders/$orderCode': typeof AppOrdersOrderCodeIndexRoute
   '/production/$batchId': typeof AppProductionBatchIdIndexRoute
   '/production/new-cut': typeof AppProductionNewCutIndexRoute
   '/products/$productId': typeof AppProductsProductIdIndexRoute
@@ -215,6 +223,7 @@ export interface FileRoutesById {
   '/_auth/verify-code/': typeof AuthVerifyCodeIndexRoute
   '/_error/not-found/': typeof ErrorNotFoundIndexRoute
   '/_workshop/workshop/': typeof WorkshopWorkshopIndexRoute
+  '/_app/orders/$orderCode/': typeof AppOrdersOrderCodeIndexRoute
   '/_app/production/$batchId/': typeof AppProductionBatchIdIndexRoute
   '/_app/production/new-cut/': typeof AppProductionNewCutIndexRoute
   '/_app/products/$productId/': typeof AppProductsProductIdIndexRoute
@@ -239,6 +248,7 @@ export interface FileRouteTypes {
     | '/verify-code/'
     | '/not-found/'
     | '/workshop/'
+    | '/orders/$orderCode/'
     | '/production/$batchId/'
     | '/production/new-cut/'
     | '/products/$productId/'
@@ -261,6 +271,7 @@ export interface FileRouteTypes {
     | '/verify-code'
     | '/not-found'
     | '/workshop'
+    | '/orders/$orderCode'
     | '/production/$batchId'
     | '/production/new-cut'
     | '/products/$productId'
@@ -286,6 +297,7 @@ export interface FileRouteTypes {
     | '/_auth/verify-code/'
     | '/_error/not-found/'
     | '/_workshop/workshop/'
+    | '/_app/orders/$orderCode/'
     | '/_app/production/$batchId/'
     | '/_app/production/new-cut/'
     | '/_app/products/$productId/'
@@ -440,6 +452,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkshopWorkshopIndexRouteImport
       parentRoute: typeof WorkshopRouteRoute
     }
+    '/_app/orders/$orderCode/': {
+      id: '/_app/orders/$orderCode/'
+      path: '/orders/$orderCode'
+      fullPath: '/orders/$orderCode/'
+      preLoaderRoute: typeof AppOrdersOrderCodeIndexRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
     '/_app/production/$batchId/': {
       id: '/_app/production/$batchId/'
       path: '/production/$batchId'
@@ -477,6 +496,7 @@ interface AppRouteRouteChildren {
   AppPurchasesIndexRoute: typeof AppPurchasesIndexRoute
   AppReportsIndexRoute: typeof AppReportsIndexRoute
   AppSettingsIndexRoute: typeof AppSettingsIndexRoute
+  AppOrdersOrderCodeIndexRoute: typeof AppOrdersOrderCodeIndexRoute
   AppProductionBatchIdIndexRoute: typeof AppProductionBatchIdIndexRoute
   AppProductionNewCutIndexRoute: typeof AppProductionNewCutIndexRoute
   AppProductsProductIdIndexRoute: typeof AppProductsProductIdIndexRoute
@@ -495,6 +515,7 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppPurchasesIndexRoute: AppPurchasesIndexRoute,
   AppReportsIndexRoute: AppReportsIndexRoute,
   AppSettingsIndexRoute: AppSettingsIndexRoute,
+  AppOrdersOrderCodeIndexRoute: AppOrdersOrderCodeIndexRoute,
   AppProductionBatchIdIndexRoute: AppProductionBatchIdIndexRoute,
   AppProductionNewCutIndexRoute: AppProductionNewCutIndexRoute,
   AppProductsProductIdIndexRoute: AppProductsProductIdIndexRoute,

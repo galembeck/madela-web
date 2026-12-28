@@ -13,6 +13,12 @@ export function DialogTrigger(
   return <DialogPrimitive.Trigger {...props} />;
 }
 
+export function DialogClose(
+  props: ComponentProps<typeof DialogPrimitive.Close>
+) {
+  return <DialogPrimitive.Close {...props} />;
+}
+
 export function DialogTitle({
   className,
   ...props
