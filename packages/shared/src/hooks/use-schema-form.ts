@@ -2,13 +2,14 @@ import {
   type FieldErrors,
   getFieldErrors,
 } from "@madela/shared/utils/get-field-errors";
+import { isFormField } from "@madela/shared/utils/is-form-field";
 import { readFormValues } from "@madela/shared/utils/read-form-values";
 import { type FormEvent, useCallback, useState } from "react";
 import type { z } from "zod";
 
 const focusFirstError = (form: HTMLFormElement, errors: FieldErrors) => {
   for (const element of form.elements) {
-    if (element instanceof HTMLInputElement && errors[element.name]) {
+    if (isFormField(element) && errors[element.name]) {
       element.focus();
       return;
     }
@@ -64,7 +65,7 @@ export function useSchemaForm<TSchema extends z.ZodObject>(schema: TSchema) {
   const clearFieldError = useCallback((event: FormEvent<HTMLFormElement>) => {
     const { target } = event;
 
-    if (!(target instanceof HTMLInputElement)) {
+    if (!isFormField(target)) {
       return;
     }
 
