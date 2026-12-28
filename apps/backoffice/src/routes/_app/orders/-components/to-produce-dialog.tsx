@@ -1,3 +1,4 @@
+import type { ProductDemand } from "@madela/api/orders/schemas/order-schemas";
 import { Button, buttonStyles } from "@madela/ui/components/button/button";
 import {
   Dialog,
@@ -11,8 +12,6 @@ import { PlusIcon } from "lucide-react";
 import { PermissionGate } from "@/components/permission-gate";
 import { CoveredDemands } from "@/routes/_app/orders/-components/covered-demands";
 import { MissingBatchCard } from "@/routes/_app/orders/-components/missing-batch-card";
-import type { ProductDemand } from "@/routes/_app/orders/-types/order";
-import { getMissingPieces } from "@/routes/_app/orders/-utils/get-missing-pieces";
 
 export interface ToProduceDialogProps {
   demands: ProductDemand[];
@@ -25,13 +24,9 @@ export function ToProduceDialog({
   onOpenChange,
   open,
 }: ToProduceDialogProps) {
-  const missing = demands.filter((demand) => getMissingPieces(demand) > 0);
-  const uncovered = missing.filter(({ batchPieces }) => batchPieces === null);
-  const covered = missing.filter(({ batchPieces }) => batchPieces !== null);
-  const pieces = uncovered.reduce(
-    (sum, demand) => sum + getMissingPieces(demand),
-    0
-  );
+  const uncovered = demands.filter(({ batchPieces }) => batchPieces === null);
+  const covered = demands.filter(({ batchPieces }) => batchPieces !== null);
+  const pieces = uncovered.reduce((sum, { missing }) => sum + missing, 0);
 
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
@@ -45,13 +40,13 @@ export function ToProduceDialog({
 
         <div className="flex min-h-0 flex-col gap-5 overflow-y-auto p-5 md:p-6">
           {uncovered.map((demand) => (
-            <MissingBatchCard demand={demand} key={demand.product} />
+            <MissingBatchCard demand={demand} key={demand.productId} />
           ))}
 
           {covered.length > 0 ? <CoveredDemands demands={covered} /> : null}
 
           <DialogDescription className="text-[13px]/5 font-medium">
-            {missing.length > 0
+            {demands.length > 0
               ? "Falta é o que foi vendido mais o mínimo, menos o que está pronto."
               : "Nada para produzir. O estoque cobre os pedidos e o mínimo."}
           </DialogDescription>

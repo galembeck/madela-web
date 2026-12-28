@@ -11,7 +11,7 @@ export function applyViewChanges(
   const next: Record<string, unknown> = { ...current };
 
   if (filters) {
-    next.status = filters.status;
+    next.situation = filters.situation;
   }
 
   if (page !== undefined) {

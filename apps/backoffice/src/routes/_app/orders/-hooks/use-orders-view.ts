@@ -6,12 +6,12 @@ import { applyViewChanges } from "@/routes/_app/orders/-utils/apply-view-changes
 export function useOrdersView() {
   const route = getRouteApi("/_app/orders/");
   const navigate = route.useNavigate();
-  const { page = 1, search = "", status } = route.useSearch();
+  const { page = 1, search = "", situation } = route.useSearch();
 
   const view = useMemo(() => {
-    const filters: DataTableView["filters"] = status ? { status } : {};
+    const filters: DataTableView["filters"] = situation ? { situation } : {};
     return { filters, page, search };
-  }, [page, search, status]);
+  }, [page, search, situation]);
 
   const changeView = useCallback(
     (changes: Partial<DataTableView>) => {

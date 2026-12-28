@@ -1,9 +1,10 @@
-import { ChannelTab } from "@/routes/_app/orders/-components/channel-tab";
+import type { Order } from "@madela/api/orders/schemas/order-schemas";
 import {
-  SALES_CHANNEL_ORDER,
-  SALES_CHANNELS,
-} from "@/routes/_app/orders/-constants/sales-channels";
-import type { Order, SalesChannel } from "@/routes/_app/orders/-types/order";
+  SALES_CHANNEL_LABELS,
+  type SalesChannel,
+} from "@madela/shared/enums/sales-channel";
+import { ChannelTab } from "@/routes/_app/orders/-components/channel-tab";
+import { SALES_CHANNEL_ORDER } from "@/routes/_app/orders/-constants/sales-channels";
 
 export interface ChannelTabsProps {
   current?: SalesChannel;
@@ -23,7 +24,7 @@ export function ChannelTabs({ current, orders }: ChannelTabsProps) {
           count={orders.filter((order) => order.channel === channel).length}
           isCurrent={channel === current}
           key={channel}
-          label={SALES_CHANNELS[channel]}
+          label={SALES_CHANNEL_LABELS[channel]}
         />
       ))}
     </nav>

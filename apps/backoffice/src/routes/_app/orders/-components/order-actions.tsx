@@ -1,9 +1,8 @@
+import type { Order } from "@madela/api/orders/schemas/order-schemas";
 import { DataTableAction } from "@madela/ui/components/data-table/data-table-action";
 import { EyeIcon, HammerIcon, PlusIcon, PrinterIcon } from "lucide-react";
 import { ActionLink } from "@/components/action-link";
 import { PermissionGate } from "@/components/permission-gate";
-import type { Order } from "@/routes/_app/orders/-types/order";
-import { getOrderSlug } from "@/routes/_app/orders/-utils/get-order-slug";
 import { showUnavailableToast } from "@/routes/_app/orders/-utils/show-unavailable-toast";
 
 export interface OrderActionsProps {
@@ -12,21 +11,21 @@ export interface OrderActionsProps {
 }
 
 export function OrderActions({ onCreateBatch, order }: OrderActionsProps) {
-  const { batch, code, status } = order;
+  const { batch, code, id, situation } = order;
 
   return (
     <>
       <ActionLink
         className="text-muted-foreground"
         label={`Ver pedido ${code}`}
-        params={{ orderCode: getOrderSlug(order) }}
+        params={{ orderId: id }}
         search={true}
-        to="/orders/$orderCode"
+        to="/orders/$orderId"
       >
         <EyeIcon aria-hidden="true" />
       </ActionLink>
 
-      {status === "ready" ? (
+      {situation === "READY" ? (
         <PermissionGate permission="ORDERS_EDIT">
           <DataTableAction
             label={`Imprimir etiqueta do pedido ${code}`}
@@ -49,7 +48,7 @@ export function OrderActions({ onCreateBatch, order }: OrderActionsProps) {
         </PermissionGate>
       ) : null}
 
-      {status === "missing-batch" ? (
+      {situation === "MISSING_BATCH" ? (
         <PermissionGate permission="PRODUCTION_EDIT">
           <DataTableAction
             className="text-destructive"

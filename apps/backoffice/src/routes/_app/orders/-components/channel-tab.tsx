@@ -1,7 +1,7 @@
+import type { SalesChannel } from "@madela/shared/enums/sales-channel";
 import { Link } from "@tanstack/react-router";
 import { useCallback } from "react";
 import type { OrdersSearch } from "@/routes/_app/orders/-schemas/orders-search-schema";
-import type { SalesChannel } from "@/routes/_app/orders/-types/order";
 
 export interface ChannelTabProps {
   channel?: SalesChannel;

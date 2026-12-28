@@ -1,5 +1,5 @@
-import type { Order } from "@/routes/_app/orders/-types/order";
-import { countReadyOrders } from "@/routes/_app/orders/-utils/count-ready-orders";
+import type { Order } from "@madela/api/orders/schemas/order-schemas";
+import { countReadyOrders } from "@/utils/count-ready-orders";
 
 export function getOrdersSummary(orders: Order[]) {
   const ready = countReadyOrders(orders);

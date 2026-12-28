@@ -1,5 +1,4 @@
-import type { ProductDemand } from "@/routes/_app/orders/-types/order";
-import { getMissingPieces } from "@/routes/_app/orders/-utils/get-missing-pieces";
+import type { ProductDemand } from "@madela/api/orders/schemas/order-schemas";
 
 export interface CoveredDemandsProps {
   demands: ProductDemand[];
@@ -32,11 +31,11 @@ export function CoveredDemands({ demands }: CoveredDemandsProps) {
 
         <tbody>
           {demands.map((demand) => (
-            <tr className="border-b" key={demand.product}>
+            <tr className="border-b" key={demand.productId}>
               <th className="h-12 text-left font-semibold" scope="row">
-                {demand.product}
+                {demand.productName}
               </th>
-              <td className="text-right">{getMissingPieces(demand)}</td>
+              <td className="text-right">{demand.missing}</td>
               <td className="text-right">{demand.batchPieces}</td>
             </tr>
           ))}

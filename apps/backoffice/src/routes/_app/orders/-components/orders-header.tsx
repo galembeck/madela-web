@@ -1,9 +1,9 @@
+import type { Order } from "@madela/api/orders/schemas/order-schemas";
 import { Button } from "@madela/ui/components/button/button";
 import { RefreshCwIcon } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { PermissionGate } from "@/components/permission-gate";
 import { PrintLabelsButton } from "@/routes/_app/orders/-components/print-labels-button";
-import type { Order } from "@/routes/_app/orders/-types/order";
 import { showUnavailableToast } from "@/routes/_app/orders/-utils/show-unavailable-toast";
 
 export interface OrdersHeaderProps {
@@ -15,12 +15,12 @@ export function OrdersHeader({ orders }: OrdersHeaderProps) {
     <PageHeader
       actions={
         <PermissionGate permission="ORDERS_EDIT">
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button onClick={showUnavailableToast} variant="outline">
               <RefreshCwIcon aria-hidden="true" className="size-4.5" />
               Sincronizar agora
             </Button>
-            <PrintLabelsButton orders={orders} />
+            <PrintLabelsButton orders={orders} variant="outline" />
           </div>
         </PermissionGate>
       }

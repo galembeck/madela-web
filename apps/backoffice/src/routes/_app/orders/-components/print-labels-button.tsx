@@ -1,19 +1,33 @@
-import { Button, type ButtonSize } from "@madela/ui/components/button/button";
+import type { Order } from "@madela/api/orders/schemas/order-schemas";
+import {
+  Button,
+  type ButtonSize,
+  type ButtonVariant,
+} from "@madela/ui/components/button/button";
 import { PrinterIcon } from "lucide-react";
-import type { Order } from "@/routes/_app/orders/-types/order";
-import { countReadyOrders } from "@/routes/_app/orders/-utils/count-ready-orders";
 import { showUnavailableToast } from "@/routes/_app/orders/-utils/show-unavailable-toast";
+import { countReadyOrders } from "@/utils/count-ready-orders";
 
 export interface PrintLabelsButtonProps {
   orders: Order[];
   size?: ButtonSize;
+  variant?: ButtonVariant;
 }
 
-export function PrintLabelsButton({ orders, size }: PrintLabelsButtonProps) {
+export function PrintLabelsButton({
+  orders,
+  size,
+  variant,
+}: PrintLabelsButtonProps) {
   const labels = countReadyOrders(orders);
 
   return (
-    <Button disabled={labels === 0} onClick={showUnavailableToast} size={size}>
+    <Button
+      disabled={labels === 0}
+      onClick={showUnavailableToast}
+      size={size}
+      variant={variant}
+    >
       <PrinterIcon aria-hidden="true" className="size-4.5" />
       {labels === 0
         ? "Nenhuma etiqueta para imprimir"
