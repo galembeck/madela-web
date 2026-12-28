@@ -67,6 +67,22 @@ The menu is in `src/components/sidebar`. `desktop-sidebar` and `mobile-header` b
 
 Do not declare constants at the top of components, hooks, schemas or helpers. Use the value where it is needed or, when it needs a name, put it in a file about its subject in a `constants` folder (`-constants` inside `routes`), such as `field-limits.ts` or `http-status.ts`.
 
+### Tables
+
+Every table uses `DataTable`, from `packages/ui/src/components/data-table`. Give it the `title`, `data`, `columns` and `getRowId`; the other parts appear only when their prop is set:
+
+| Prop | Adds |
+| --- | --- |
+| `searchLabel` | Search field, which ignores accents and capital letters |
+| `filters` | One menu per column, with the values found in the data |
+| `toolbar` | Buttons or links beside the title |
+| `renderActions` | The "Ações" column; use `DataTableAction` for its buttons |
+| `renderSelection` | Checkboxes and a bar with buttons for the selected rows |
+| `pageSize` | Total and page buttons |
+| `view` and `onViewChange` | Search, filters and page kept by the screen instead of the grid |
+
+Declare the columns in the screen's `-constants` folder, as in `batch-columns.tsx`. On phones each row becomes a card, with the first column as its heading. Search, filters and pages run in the browser, over all the `data` received.
+
 ### Permissions
 
 The API decides what each person can do and sends the list in `/auth/me`. The names exist only in the backend's `Permission` enum; there is no copy here. The app only uses it to choose what to show, so never rely on it to protect data: the endpoint must have its own `[RequirePermission]`.
