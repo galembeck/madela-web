@@ -1,7 +1,7 @@
 import { DataTableAction } from "@madela/ui/components/data-table/data-table-action";
 import { EyeIcon, HammerIcon, PlusIcon, PrinterIcon } from "lucide-react";
+import { ActionLink } from "@/components/action-link";
 import { PermissionGate } from "@/components/permission-gate";
-import { ActionLink } from "@/routes/_app/orders/-components/action-link";
 import type { Order } from "@/routes/_app/orders/-types/order";
 import { getOrderSlug } from "@/routes/_app/orders/-utils/get-order-slug";
 import { showUnavailableToast } from "@/routes/_app/orders/-utils/show-unavailable-toast";

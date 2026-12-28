@@ -1,4 +1,4 @@
-import { DetailList } from "@/routes/_app/orders/-components/detail-list";
+import { DetailList } from "@/components/detail-list";
 import { OrderSituation } from "@/routes/_app/orders/-components/order-situation";
 import type { Order } from "@/routes/_app/orders/-types/order";
 

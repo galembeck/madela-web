@@ -1,5 +1,5 @@
 import { formatShortDate } from "@madela/shared/utils/format";
-import { DetailList } from "@/routes/_app/orders/-components/detail-list";
+import { DetailList } from "@/components/detail-list";
 import type { OrderShipping } from "@/routes/_app/orders/-types/order";
 
 export interface ShippingDetailsProps {

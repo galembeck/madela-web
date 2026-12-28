@@ -1,5 +1,5 @@
 import { formatArea } from "@madela/shared/utils/format";
-import { DetailList } from "@/routes/_app/orders/-components/detail-list";
+import { DetailList } from "@/components/detail-list";
 import type { ProductDemand } from "@/routes/_app/orders/-types/order";
 import { getMissingPieces } from "@/routes/_app/orders/-utils/get-missing-pieces";
 
